@@ -23,6 +23,7 @@ import { getMessaging } from "firebase-admin/messaging";
 import { getAllAdmins } from "./services/admin.services.js";
 import intializeFirebase from "./config/firebase.config.js";
 import AdminModel from "./models/admin.schema.js";
+import { authLimiter } from "./middlewares/rateLimit.middleware.js";
 
 const app = express();
 connectDB();
@@ -45,7 +46,7 @@ app.use(cors({
 app.use(cookieParser());
 
 app.use("/api/package", packageRouter);
-app.use("/api/admin", adminAuthRouter);
+app.use("/api/admin", authLimiter, adminAuthRouter);
 app.use("/api/destination", destinationRouter);
 app.use("/api/feedback", feedbackRouter);
 app.use("/api/enquiry", enquiryRouter);
