@@ -46,7 +46,7 @@ app.use(cors({
 app.use(cookieParser());
 
 app.use("/api/package", packageRouter);
-app.use("/api/admin", authLimiter, adminAuthRouter);
+app.use("/api/admin", adminAuthRouter);
 app.use("/api/destination", destinationRouter);
 app.use("/api/feedback", feedbackRouter);
 app.use("/api/enquiry", enquiryRouter);

@@ -5,7 +5,7 @@ import { createNewPackage, deletePackageById, findAllPackages, findPackageById, 
 import { deleteImages } from "../utils/deleteFromCloudinary.js";
 
 export const createPackage = async (req, res) => {
-    const { name, location, duration, destinations, price, description, inclusions, exclusions, itinerary, isActive } = JSON.parse(req.body.data);
+    const { name, location, duration, destinations, price, description, inclusions, exclusions, itinerary, pickup, drop, isActive } = JSON.parse(req.body.data);
     if (!name || !location || !duration || !destinations || !price || !description) {
         return res.status(400).json({ message: "Please fill the required fields" });
     }
@@ -35,6 +35,7 @@ export const createPackage = async (req, res) => {
             inclusions,
             exclusions,
             itinerary,
+            pickupDrop,
             isActive,
             slug: name.toLowerCase()
                 .replace(/[^a-z0-9]+/g, '-') // Replace all symbols and spaces with a hyphen
@@ -53,7 +54,7 @@ export const createPackage = async (req, res) => {
 
 export const modifyPackage = async (req, res) => {
     const { id } = req.params;
-    const { name, location, duration, destinations, price, description, inclusions, exclusions, itinerary, img, images, isActive, slug } = JSON.parse(req.body.data);
+    const { name, location, duration, destinations, price, description, inclusions, exclusions, itinerary, pickup, drop, img, images, isActive, slug } = JSON.parse(req.body.data);
     if (!name || !location || !duration || !destinations || !price || !description) {
         return res.status(400).json({ message: "Please fill the required fields" });
     }
@@ -89,6 +90,8 @@ export const modifyPackage = async (req, res) => {
             inclusions,
             exclusions,
             itinerary,
+            pickup,
+            drop,
             slug,
             isActive
         };

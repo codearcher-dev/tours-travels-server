@@ -40,6 +40,8 @@ const packageSchema = new mongoose.Schema({
     inclusions: [{ type: String, trim: true }], // Inclusions
     exclusions: [{ type: String, trim: true }],
     itinerary: [dayPlanSchema], // Dynamic Day-wise Array
+    pickup: [{ type: String, trim: true }], // Pickup Points
+    drop: [{ type: String, trim: true }], // Drop Points
     isActive: { type: Boolean, default: true }
 }, {
     timestamps: true
